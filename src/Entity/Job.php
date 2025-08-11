@@ -1,96 +1,51 @@
 <?php
-
+// src/Entity/Job.php
 namespace App\Entity;
 
-use App\Repository\JobRepository;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: JobRepository::class)]
+#[ORM\Entity]
 class Job
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column(type:"integer")]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type:"string", length:255)]
     private ?string $title = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type:"string", length:255)]
     private ?string $company = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type:"string", length:255)]
     private ?string $location = null;
 
-    #[ORM\Column(type: Types::DECIMAL, precision: 6, scale: 2)]
+    #[ORM\Column(type:"decimal", precision:10, scale:2)]
     private ?string $salary = null;
 
-    #[ORM\Column(type: Types::TEXT)]
+    #[ORM\Column(type:"text")]
     private ?string $description = null;
 
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
+    #[ORM\Column(type:"datetime_immutable")]
+    private ?\DateTimeImmutable $postedAt = null;
 
-    public function getTitle(): ?string
-    {
-        return $this->title;
-    }
+    // Getters and setters:
 
-    public function setTitle(string $title): static
-    {
-        $this->title = $title;
+    public function getId(): ?int { return $this->id; }
+    public function getTitle(): ?string { return $this->title; }
+    public function setTitle(string $title): self { $this->title = $title; return $this; }
 
-        return $this;
-    }
+    public function getCompany(): ?string { return $this->company; }
+    public function setCompany(string $company): self { $this->company = $company; return $this; }
 
-    public function getCompany(): ?string
-    {
-        return $this->company;
-    }
+    public function getLocation(): ?string { return $this->location; }
+    public function setLocation(string $location): self { $this->location = $location; return $this; }
 
-    public function setCompany(string $company): static
-    {
-        $this->company = $company;
+    public function getSalary(): ?string { return $this->salary; }
+    public function setSalary(string $salary): self { $this->salary = $salary; return $this; }
 
-        return $this;
-    }
+    public function getDescription(): ?string { return $this->description; }
+    public function setDescription(string $description): self { $this->description = $description; return $this; }
 
-    public function getLocation(): ?string
-    {
-        return $this->location;
-    }
-
-    public function setLocation(string $location): static
-    {
-        $this->location = $location;
-
-        return $this;
-    }
-
-    public function getSalary(): ?string
-    {
-        return $this->salary;
-    }
-
-    public function setSalary(string $salary): static
-    {
-        $this->salary = $salary;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): static
-    {
-        $this->description = $description;
-
-        return $this;
-    }
+    public function getPostedAt(): ?\DateTimeImmutable { return $this->postedAt; }
+    public function setPostedAt(\DateTimeImmutable $postedAt): self { $this->postedAt = $postedAt; return $this; }
 }
